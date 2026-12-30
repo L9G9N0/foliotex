@@ -1,0 +1,10 @@
+@import "tailwindcss";
+:root { color-scheme: light; --bg:#f5f8fd; --card:#fff; --ink:#14233b; --line:#cbd8ee; --blue:#1d4ed8; }
+:root.dark { color-scheme: dark; --bg:#0d1526; --card:#152036; --ink:#e6edfa; --line:#2c3d5e; --blue:#3b6fe8; }
+body { background: var(--bg); color: var(--ink); }
+@layer base {
+input, textarea, select { width:100%; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:8px; }
+button, .btn { border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer; }
+.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
+:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+}

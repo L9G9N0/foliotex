@@ -1,0 +1,85 @@
+{
+ "version": 1,
+ "projects": [
+  {
+   "id": "00000000-0000-4000-8000-000000000001",
+   "title": "Campus Store Frontend",
+   "category": "frontend web",
+   "tech": [
+    "React",
+    "TypeScript"
+   ],
+   "bullets": [
+    "Built a shopping web interface with accessible components"
+   ],
+   "description": "Fictional demo project"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000002",
+   "title": "Library Booking API",
+   "category": "backend",
+   "tech": [
+    "Node.js",
+    "PostgreSQL",
+    "REST API"
+   ],
+   "bullets": [
+    "Designed REST endpoints and SQL schema for room booking"
+   ],
+   "description": "Fictional demo project"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000003",
+   "title": "Leaf Disease Classifier",
+   "category": "machine learning",
+   "tech": [
+    "Python",
+    "Machine Learning"
+   ],
+   "bullets": [
+    "Trained an image classification model and evaluated it"
+   ],
+   "description": "Fictional demo project"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000004",
+   "title": "Socket File Transfer",
+   "category": "systems networking",
+   "tech": [
+    "C++",
+    "Linux"
+   ],
+   "bullets": [
+    "Wrote a multithreaded TCP server using sockets"
+   ],
+   "description": "Fictional demo project"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000005",
+   "title": "Container Deploy Kit",
+   "category": "devops cloud",
+   "tech": [
+    "Docker",
+    "Kubernetes",
+    "AWS"
+   ],
+   "bullets": [
+    "Automated deployment pipelines for containers on cloud"
+   ],
+   "description": "Fictional demo project"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000006",
+   "title": "Attendance Desktop App",
+   "category": "java application",
+   "tech": [
+    "Java",
+    "Git"
+   ],
+   "bullets": [
+    "Object oriented desktop application for attendance records"
+   ],
+   "description": "Fictional demo project"
+  }
+ ]
+}
