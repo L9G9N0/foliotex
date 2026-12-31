@@ -6,8 +6,11 @@ test('guest project persists, builds a resume and deletes', async ({ page }) => 
   await page.getByLabel('Title', { exact: true }).fill('Demo Project');
   await page.getByLabel(/Achievement bullets/).fill('Served **100** users');
   await page.getByRole('button', { name: 'Save project' }).click();
+  await expect(page.getByRole('heading', { name: 'Demo Project' })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Demo Project' })).toBeVisible();
+
+  
   await page.getByRole('button', { name: 'Resume builder' }).click();
   await page.getByRole('checkbox', { name: /Demo Project/ }).check();
   await expect(page.locator('pre').last()).toContainText('\\textbf{100}');
