@@ -1,10 +1,18 @@
 @import "tailwindcss";
-:root { color-scheme: light; --bg:#f5f8fd; --card:#fff; --ink:#14233b; --line:#cbd8ee; --blue:#1d4ed8; }
-:root.dark { color-scheme: dark; --bg:#0d1526; --card:#152036; --ink:#e6edfa; --line:#2c3d5e; --blue:#3b6fe8; }
-body { background: var(--bg); color: var(--ink); }
+:root { color-scheme: light; --bg:#f6f8fc; --card:#fff; --ink:#0f1b33; --muted:#566583; --line:#dde5f2; --blue:#2458e6; --soft:#eaf0fe; }
+:root.dark { color-scheme: dark; --bg:#0a101f; --card:#121a2e; --ink:#e8eefb; --muted:#9aaacb; --line:#243252; --blue:#4c7dff; --soft:#1b2745; }
 @layer base {
-input, textarea, select { width:100%; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:8px; }
-button, .btn { border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer; }
-.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
-:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  body { background:var(--bg); color:var(--ink); font-family:'Inter Variable', system-ui, sans-serif; }
+  h2 { letter-spacing:-.01em; }
+  input, textarea, select { width:100%; min-width:0; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:9px 12px; }
+  label { font-size:.875rem; font-weight:500; }
+  button, .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:7px 14px; font-size:.875rem; font-weight:500; cursor:pointer; }
+  button:hover:not(:disabled), .btn:hover { background:var(--soft); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .primary, .primary:hover:not(:disabled) { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .ghost { border-color:transparent; background:transparent; }
+  .danger { color:#e5484d; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:0 1px 3px rgb(15 27 51 / .06); }
+  details, main pre { background:var(--card); border-radius:12px; }
+  :focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
 }

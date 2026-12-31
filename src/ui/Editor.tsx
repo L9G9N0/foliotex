@@ -12,7 +12,7 @@ export function Editor({ initial, onSave, onCancel }: { initial: StoredProject; 
   const [bullets, setBullets] = useState(initial.bullets.join('\n'));
   const clean = (s: string, sep: string) => s.split(sep).map(x => x.trim()).filter(Boolean);
   return (
-    <form className="grid gap-3 sm:grid-cols-2" onSubmit={e => {
+    <form className="card grid gap-4 sm:grid-cols-2" onSubmit={e => {
       e.preventDefault();
       if (!p.title.trim()) return;
       onSave({ ...p, tech: clean(tech, ','), bullets: clean(bullets, '\n'), updatedAt: Date.now() });
@@ -29,6 +29,6 @@ export function Editor({ initial, onSave, onCancel }: { initial: StoredProject; 
         </label>))}
       <label className="sm:col-span-2">Achievement bullets (one per line, **bold**)
         <textarea rows={4} value={bullets} onChange={e => setBullets(e.target.value)} /></label>
-      <div className="flex gap-2"><button className="primary">Save project</button><button type="button" onClick={onCancel}>Cancel</button></div>
+      <div className="flex gap-2 border-t border-(--line) pt-4 sm:col-span-2"><button className="primary">Save project</button><button type="button" onClick={onCancel}>Cancel</button></div>
     </form>);
 }

@@ -16,9 +16,9 @@ export const wrap = <T>(r: IDBRequest<T>) => new Promise<T>((ok, no) => {
   r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
 });
 export function open() {
-  const r = indexedDB.open('foliotex', 2);
+  const r = indexedDB.open('foliotex', 3);
   r.onupgradeneeded = () => {
-    for (const n of ['projects', 'versions'])
+    for (const n of ['projects', 'versions', 'applications'])
       if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n, { keyPath: 'id' });
   };
   return wrap(r);
