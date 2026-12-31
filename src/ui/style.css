@@ -4,7 +4,7 @@
 body { background: var(--bg); color: var(--ink); }
 @layer base {
 input, textarea, select { width:100%; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:8px; }
-button, .btn { border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer; }
+button, .btn { display:inline-flex; align-items:center; gap:6px; justify-content:center; border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer; }
 .primary { background:var(--blue); color:#fff; border-color:var(--blue); }
 :focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
 }

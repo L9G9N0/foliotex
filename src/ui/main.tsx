@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { ClipboardList, FileText, FolderOpen, LogIn, LogOut, Upload } from 'lucide-react';
 import { App } from './App';
 import { Builder } from './Builder';
+import { Tracker } from './Tracker';
 import { supabase } from '../db/cloud';
 import { migrateGuest } from '../db/repo';
 import './style.css';
@@ -9,6 +11,7 @@ import './style.css';
 function Root() {
   const [builder, setBuilder] = useState(false);
   const [user, setUser] = useState<string | null>(null);
+  const [tracker, setTracker] = useState(false);
   const [msg, setMsg] = useState('');
   const [copies, setCopies] = useState(0);
   useEffect(() => {
@@ -20,25 +23,27 @@ function Root() {
     if (error) setMsg(error.message);
   };
   const migrate = async () => {
-    if (!confirm('Copy guest projects from this browser into your account?')) return;
+    if (!confirm('Copy guest projects, versions, applications and template into your account?')) return;
     try { setMsg(`Copied ${await migrateGuest()} projects.`); setCopies(c => c + 1); }
     catch (e) { setMsg(e instanceof Error ? e.message : 'Copy failed.'); }
   };
   return (<>
     <nav className="mx-auto flex max-w-4xl flex-wrap gap-2 p-4">
-      <button className={builder ? '' : 'primary'} onClick={() => setBuilder(false)}>Library</button>
-      <button className={builder ? 'primary' : ''} onClick={() => setBuilder(true)}>Resume builder</button>
+      <button className={builder || tracker ? '' : 'primary'} onClick={() => { setBuilder(false); setTracker(false); }}><FolderOpen size={16} />Library</button>
+      <button className={builder && !tracker ? 'primary' : ''} onClick={() => { setBuilder(true); setTracker(false); }}><FileText size={16} />Resume builder</button>
+      <button className={tracker ? 'primary' : ''} onClick={() => setTracker(true)}><ClipboardList size={16} />Tracker</button>
       <span className="mr-auto" />
       {supabase && (user ? <>
-        <button onClick={() => void migrate()}>Copy guest projects</button>
-        <button onClick={() => void supabase!.auth.signOut()}>Log out</button>
-      </> : <button onClick={() => void login()}>Sign in with GitHub</button>)}
+        <button onClick={() => void migrate()}><Upload size={16} />Copy guest data</button>
+        <button onClick={() => void supabase!.auth.signOut()}><LogOut size={16} />Log out</button>
+      </> : <button onClick={() => void login()}><LogIn size={16} />Sign in with GitHub</button>)}
     </nav>
     <p role="status" className="mx-auto max-w-4xl px-4">{msg}</p>
-    <p className="mx-auto max-w-4xl px-4">{user ? 'Signed in: projects are stored in your account. Templates and saved versions stay in this browser.' : 'Guest mode.'}</p>
+    <p className="mx-auto max-w-4xl px-4">{user ? 'Signed in: projects are stored in your account. Versions and applications sync too; templates sync when you save them.' : 'Guest mode.'}</p>
     <div key={`${user}-${copies}`}>
-      <div hidden={builder}><App /></div>
-      {builder && <Builder />}
+      <div hidden={builder || tracker}><App /></div>
+      {builder && !tracker && <Builder userId={user} />}
+      {tracker && <Tracker />}
     </div>
   </>);
 }
