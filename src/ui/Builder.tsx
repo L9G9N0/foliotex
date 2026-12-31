@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import type { StoredProject } from '../db/projects';
 import { listProjects } from '../db/repo';
-import { addVersion, listVersions, removeVersion, type Version } from '../db/versions';
+import { addVersion, listVersions, removeVersion } from '../db/history';
+import { cloudTemplate, saveCloudTemplate, signedIn } from '../db/history';
+import type { Version } from '../db/versions';
 import { extractSkills, rankProjects } from '../recommend/rank';
 import { applyTarget, findTargets } from '../latex/insert';
+import { Latex } from './Latex';
 import { inLongtable, projectRows, projectSection, projectTable, GENERIC } from '../latex/generate';
 
 function download(name: string, text: string) {
@@ -27,6 +30,8 @@ export function Builder() {
   const [edits, setEdits] = useState<Record<string, string>>({});
   const [drag, setDrag] = useState('');
   const [msg, setMsg] = useState('');
+  const [account, setAccount] = useState(false);
+  useEffect(() => { void signedIn().then(setAccount); }, []);
 
   const run = async (job: () => Promise<unknown>, done = '') => {
     try { await job(); setVersions(await listVersions()); setMsg(done); }
@@ -113,6 +118,10 @@ export function Builder() {
         </li>))}</ol>
 
       <h2 className="text-lg font-bold">Template</h2>
+      {account && <div className="flex gap-2">
+        <button onClick={() => void run(() => saveCloudTemplate(template), 'Template saved to account.')}>Save template to account</button>
+        <button onClick={() => void run(async () => { const t = await cloudTemplate(); if (t === null) setMsg('No template saved yet.'); else if (confirm('Replace the template below with your account copy?')) changeTemplate(t); })}>Load from account</button>
+      </div>}
       <input aria-label="Upload template" type="file" accept=".tex" onChange={async e => { const f = e.target.files?.[0]; if (f) changeTemplate(await f.text()); }} />
       <textarea aria-label="LaTeX template" rows={8} className="font-mono text-sm" value={template} onChange={e => changeTemplate(e.target.value)} />
       <select aria-label="Output mode" value={mode} onChange={e => setMode(e.target.value as typeof mode)}>
@@ -125,7 +134,10 @@ export function Builder() {
 
       {t && <details open><summary>This part of your template will be replaced</summary><pre className="max-h-40 overflow-auto text-sm">{template.slice(t.start, t.end)}</pre></details>}
       <h2 className="text-lg font-bold">LaTeX source (not a compiled PDF)</h2>
-      <pre className="max-h-80 overflow-auto rounded border border-(--line) p-3 text-sm">{output || 'Choose where to insert the projects.'}</pre>
+      <Latex source={output || '% Choose where to insert the projects.'} />
+      <h2 className="text-lg font-bold">Approximate content preview (not a PDF)</h2>
+      {chosen.map(p => <div key={p.id}><strong>{p.title}</strong> <em>{p.tech.join(', ')}</em>
+        <ul className="list-disc pl-5">{p.bullets.map((b, i) => <li key={i}>{b.split('**').map((s, j) => j % 2 ? <strong key={j}>{s}</strong> : s)}</li>)}</ul></div>)}
       <div className="flex flex-wrap gap-2">
         <button disabled={!chosen.length || !output} onClick={() => navigator.clipboard.writeText(output).then(() => setMsg('Copied.'), () => setMsg('Copy failed.'))}>Copy LaTeX Code</button>
         <button disabled={!chosen.length} onClick={() => download('projects.tex', part)}>Download projects.tex</button>
