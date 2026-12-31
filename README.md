@@ -7,5 +7,6 @@ Project library to job-specific LaTeX resumes. Guest mode needs no account.
     npm run e2e                # first: npx playwright install chromium
 
 Try it with `demo/demo-backup.json` (fictional data) via Import backup.
-Not built yet: application tracker, syntax highlighting, cloud sync of templates and versions, account deletion.
+Cloud sync: projects, versions, applications, template. Account deletion via migration 0002.
+Not done: shadcn/ui. Upgrading: see docs/UPGRADE.md.
 See docs/.

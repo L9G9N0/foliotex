@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { blank, parseBackup, toBackup, type StoredProject } from '../db/projects';
 import { deleteProject, listProjects, saveProjects } from '../db/repo';
+import { Copy, FolderPlus, Pencil, Trash2 } from 'lucide-react';
+import { toast } from 'sonner';
+import { Button } from '../components/ui/button';
+import { Empty, Skeleton } from '../components/ui/states';
 import { Editor } from './Editor';
 
 export function App() {
@@ -10,8 +14,6 @@ export function App() {
   const [category, setCategory] = useState('');
   const [sort, setSort] = useState<'new' | 'title'>('new');
   const [error, setError] = useState('');
-  const [dark, setDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches);
-  useEffect(() => { document.documentElement.classList.toggle('dark', dark); }, [dark]);
 
   const run = async (job: () => Promise<unknown> = async () => {}) => {
     try { setError(''); await job(); setItems(await listProjects()); return true; }
@@ -34,8 +36,7 @@ export function App() {
   return (
     <main className="mx-auto max-w-4xl space-y-4 p-4">
       <header className="flex flex-wrap items-center gap-2">
-        <h1 className="mr-auto text-2xl font-bold">FolioTeX</h1>
-        <button onClick={() => setDark(!dark)}>{dark ? 'Light mode' : 'Dark mode'}</button>
+        <h2 className="mr-auto text-2xl font-bold">Project library</h2>
         <button onClick={exportJson} disabled={!items?.length}>Export backup</button>
         <label className="btn">Import backup<input type="file" accept=".json" className="sr-only" onChange={e => {
           const file = e.target.files?.[0]; e.target.value = '';
@@ -47,7 +48,7 @@ export function App() {
       {error && <p role="alert" className="text-red-600">{error}</p>}
       {editing ? (
         <Editor key={editing.id} initial={editing} onCancel={() => setEditing(null)}
-          onSave={async p => { if (await run(() => saveProjects([p]))) setEditing(null); }} />
+          onSave={async p => { if (await run(() => saveProjects([p]))) { setEditing(null); toast.success('Project saved.'); } }} />
       ) : (<>
         <div className="grid gap-2 sm:grid-cols-3">
           <input aria-label="Search" placeholder="Search title or tech" value={query} onChange={e => setQuery(e.target.value)} />
@@ -58,16 +59,18 @@ export function App() {
             <option value="new">Recently updated</option><option value="title">Title A to Z</option>
           </select>
         </div>
-        {!items ? <p>{error ? '' : 'Loading projects…'}</p> : !shown.length ?
-          <p>{items.length ? 'No project matches. Clear the search or category.' : 'No projects yet. Add one or import a backup.'}</p> : (
-          <ul className="divide-y divide-(--line) rounded-lg border border-(--line) bg-(--card)">
+        {!items ? (!error && <Skeleton />) : !shown.length ?
+          <Empty icon={FolderPlus}>{items.length ? 'No project matches. Clear the search or category.' : 'No projects yet. Add one or import a backup.'}</Empty> : (
+          <ul className="grid gap-3 sm:grid-cols-2">
             {shown.map(p => (
-              <li key={p.id} className="flex flex-wrap items-center gap-2 p-3">
-                <div className="mr-auto"><h2 className="font-semibold">{p.title}</h2><p className="text-sm">{p.tech.join(', ')}</p></div>
-                <button onClick={() => setEditing(p)}>Edit</button>
-                <button onClick={() => void run(() => saveProjects([{ ...p, id: crypto.randomUUID(), title: `${p.title} (copy)`, updatedAt: Date.now() }]))}>Duplicate</button>
-                <button onClick={() => { if (confirm(`Delete "${p.title}"?`)) void run(() => deleteProject(p.id)); }}>Delete</button>
-              </li>))}
+              <li key={p.id} className="card flex min-w-0 flex-col gap-3 break-words">
+                <div><h3 className="font-semibold">{p.title}</h3><p className="text-sm text-(--muted)">{p.category || 'No category'}</p></div>
+                <div className="mr-auto flex flex-wrap gap-1">{p.tech.map(t => <span key={t} className="rounded-full bg-(--soft) px-2 py-0.5 text-xs">{t}</span>)}</div>
+                <div className="mt-auto flex flex-wrap gap-2">
+                  <Button onClick={() => setEditing(p)}><Pencil size={14} />Edit</Button>
+                  <Button onClick={() => void run(() => saveProjects([{ ...p, id: crypto.randomUUID(), title: `${p.title} (copy)`, updatedAt: Date.now() }])).then(ok => ok && toast.success('Project duplicated.'))}><Copy size={14} />Duplicate</Button>
+                  <Button variant="destructive" onClick={() => { if (confirm(`Delete "${p.title}"?`)) void run(() => deleteProject(p.id)).then(ok => ok && toast.success('Project deleted.')); }}><Trash2 size={14} />Delete</Button>
+                </div></li>))}
           </ul>)}
       </>)}
     </main>);

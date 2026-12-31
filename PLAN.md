@@ -1,9 +1,9 @@
 # FolioTeX plan
 - [x] 1. Core: LaTeX escaping, template insertion, ranking, unit tests
 - [x] 2. Guest mode: Vite + React + Tailwind/shadcn, IndexedDB project library, JSON backup
-- [~] 3. Builder done; application tracker and syntax highlighting pending
+- [~] 3. Builder done; done
 - [~] 4. Schema, RLS, OAuth, guest project migration; cloud sync of versions/templates pending; untested on real Supabase
-- [~] 5. Evaluations, e2e, CI, docs done; application tracker pending
+- [~] 5. Evaluations, e2e, CI, docs done; tracker added
 
 ## Dependencies
 Phases 2-3 need no account. Phase 4 needs your Supabase project and GitHub OAuth app. Deploy needs your GitHub repo.

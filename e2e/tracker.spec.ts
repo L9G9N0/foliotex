@@ -1,0 +1,23 @@
+import { test, expect } from '@playwright/test';
+test('saved version becomes a tracked application, then all data is erased', async ({ page }) => {
+  await page.goto('./');
+  await page.getByLabel('Import backup').setInputFiles('demo/demo-backup.json');
+  await expect(page.getByRole('heading', { name: 'Campus Store Frontend' })).toBeVisible();
+  await page.getByRole('button', { name: 'Resume builder' }).click();
+  await page.getByRole('checkbox', { name: /Campus Store/ }).check();
+  await page.getByLabel('Company').fill('Demo Co');
+  await page.getByLabel('Where to insert').selectOption('0');
+  await page.getByRole('button', { name: 'Save version' }).click();
+  await expect(page.getByText('Version saved.')).toBeVisible();
+  await page.getByRole('button', { name: 'Tracker' }).click();
+  await page.getByLabel('Resume version').selectOption({ index: 1 });
+  await page.getByRole('button', { name: 'Track application' }).click();
+  await page.getByLabel('Stage').selectOption('Interview');
+  await expect(page.getByLabel('Stage')).toHaveValue('Interview');
+  await page.reload();
+  await page.getByRole('button', { name: 'Tracker' }).click();
+  await expect(page.getByLabel('Stage')).toHaveValue('Interview');
+  page.on('dialog', d => d.accept());
+  await page.getByRole('button', { name: 'Delete all my data' }).click();
+  await expect(page.getByText('No projects yet')).toBeVisible();
+});
